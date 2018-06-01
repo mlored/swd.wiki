@@ -250,7 +250,7 @@ JkLogLevel    debug
 ##Configure monitoring
 JkMount /jkmanager/* jkstatus
 ##Configure applications
-JkMount /adrian/* loadbalancer`
+JkMount /adrian/* loadbalancer
 
 6) Agregar dentro de VirtualHost del archivo httpd-vhost.confi
 ##Virtual Hosts
