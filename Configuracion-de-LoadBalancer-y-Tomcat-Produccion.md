@@ -138,29 +138,29 @@ Windows Service Name: Tomcat7.3
           /docs/cluster-howto.html  (simple how to)
           /docs/config/cluster.html (reference documentation) -->
 
-          **<Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster" channelSendOptions="8">**
-            **<Manager className="org.apache.catalina.ha.session.DeltaManager"**
-              **expireSessionsOnShutdown="false"**
-              **notifyListenersOnReplication="true"/>**
-            **<Channel className="org.apache.catalina.tribes.group.GroupChannel">**
-              **<Membership className="org.apache.catalina.tribes.membership.McastService"**
-                **address="228.0.0.4"**
-                **port="45564" frequency="500"**
-                **dropTime="3000"/>**
-                **<Sender className="org.apache.catalina.tribes.transport.ReplicationTransmitter">**
-                  **<Transport className="org.apache.catalina.tribes.transport.nio.PooledParallelSender"/>**
-                **</Sender>**
-                **<Receiver className="org.apache.catalina.tribes.transport.nio.NioReceiver"**
-                  **address="auto" port="4000" autoBind="100"**
-                  **selectorTimeout="5000" maxThreads="6"/>**
-                **<Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpFailureDetector"/>**
-                **<Interceptor className="org.apache.catalina.tribes.group.interceptors.MessageDispatch15Interceptor"/>**
-            **</Channel>**
-            **<Valve className="org.apache.catalina.ha.tcp.ReplicationValve" filter=""/>**
-            **<Valve className="org.apache.catalina.ha.session.JvmRouteBinderValve"/>**
-            **<ClusterListener className="org.apache.catalina.ha.session.JvmRouteSessionIDBinderListener"/>**
-            **<ClusterListener className="org.apache.catalina.ha.session.ClusterSessionListener"/>**
-          **</Cluster>**
+          <Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster" channelSendOptions="8">
+            <Manager className="org.apache.catalina.ha.session.DeltaManager"
+              expireSessionsOnShutdown="false"
+              notifyListenersOnReplication="true"/>
+            <Channel className="org.apache.catalina.tribes.group.GroupChannel">
+              <Membership className="org.apache.catalina.tribes.membership.McastService"
+                address="228.0.0.4"
+                port="45564" frequency="500"
+                dropTime="3000"/>
+                <Sender className="org.apache.catalina.tribes.transport.ReplicationTransmitter">
+                  <Transport className="org.apache.catalina.tribes.transport.nio.PooledParallelSender"/>
+                </Sender>
+                <Receiver className="org.apache.catalina.tribes.transport.nio.NioReceiver"
+                  address="auto" port="4000" autoBind="100"
+                  selectorTimeout="5000" maxThreads="6"/>
+                <Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpFailureDetector"/>
+                <Interceptor className="org.apache.catalina.tribes.group.interceptors.MessageDispatch15Interceptor"/>
+            </Channel>
+            <Valve className="org.apache.catalina.ha.tcp.ReplicationValve" filter=""/>
+            <Valve className="org.apache.catalina.ha.session.JvmRouteBinderValve"/>
+            <ClusterListener className="org.apache.catalina.ha.session.JvmRouteSessionIDBinderListener"/>
+            <ClusterListener className="org.apache.catalina.ha.session.ClusterSessionListener"/>
+          </Cluster>
 
       <!-- Use the LockOutRealm to prevent attempts to guess user passwords
            via a brute-force attack -->
@@ -235,26 +235,25 @@ worker.worker2.reply_timeout=300000
 worker.loadbalancer.balance_workers= worker1, worker2
 
 5) Agregar al final del archivo de apache httpd.conf
-`## Load mod_jk module
+##Load mod_jk module
 LoadModule jk_module C:/wamp64/bin/apache/apache2.4.33/modules/mod_jk.so
-## Add the module (activate this lne for Apache 1.3)
-## AddModule     mod_jk.c
-## Where to find workers.properties
+##Add the module (activate this lne for Apache 1.3)
+##AddModule     mod_jk.c
+##Where to find workers.properties
 JkWorkersFile C:/Users/Adrian/Desktop/workers.properties
-## Where to put jk shared memory
+##Where to put jk shared memory
 JkShmFile     C:/wamp64/bin/apache/apache2.4.33/logs/mod_jk.shm
-## Where to put jk logs
+##Where to put jk logs
 JkLogFile     C:/wamp64/bin/apache/apache2.4.33/logs/mod_jk.log
-## Set the jk log level [debug/error/info]
+##Set the jk log level [debug/error/info]
 JkLogLevel    debug
-## Configure monitoring
+##Configure monitoring
 JkMount /jkmanager/* jkstatus
-## Configure applications
+##Configure applications
 JkMount /adrian/* loadbalancer`
 
 6) Agregar dentro de VirtualHost del archivo httpd-vhost.confi
-## Virtual Hosts
-##
+##Virtual Hosts
 <VirtualHost *:81>
   ServerName localhost
   ServerAlias localhost
