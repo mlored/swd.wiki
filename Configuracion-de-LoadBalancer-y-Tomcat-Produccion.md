@@ -195,4 +195,77 @@ Windows Service Name: Tomcat7.3
   </Service>
 </Server>
 
-# Configurar balanceador de carga
+# Configurar balanceador de carga [tutorial](https://www.mulesoft.com/tcat/tomcat-clustering)
+1) Instalar 2 instancias de apache server [Download](https://httpd.apache.org/docs/current/platform/windows.html#down)
+2) Descargar modulo mod_jk [Download](http://www.apache.org/dist/tomcat/tomcat-connectors/jk/binaries/windows/)
+3) Descomprimir y pegar modulo mod_jk.so dentro de la carpeta APACHE_INSTALATION_FOLDER/modules
+4) Crear archivo workers.properties
+`worker.list= loadbalancer, jkstatus, worker1, worker2
+# status worker
+worker.jkstatus.type=status
+worker.loadbalancer.type=lb
+
+#Set properties for worker1 (ajp13)
+worker.worker1.type=ajp13
+worker.worker1.host=localhost
+worker.worker1.port=8009 
+worker.worker1.ping_timeout=1000
+worker.worker1.connect_timeout=10000
+worker.worker1.prepost_timeout=10000
+worker.worker1.socket_timeout=10
+worker.worker1.connection_pool_timeout=60
+worker.worker1.connection_pool_size=90
+worker.worker1.retries=2
+worker.worker1.reply_timeout=300000 
+
+#Set properties for worker2 (ajp13)
+worker.worker2.type=ajp13
+worker.worker2.host=localhost
+worker.worker2.port=8010
+worker.worker2.ping_timeout=1000
+worker.worker2.connect_timeout=10000
+worker.worker2.prepost_timeout=10000
+worker.worker2.socket_timeout=10
+worker.worker2.connection_pool_timeout=60
+worker.worker2.connection_pool_size=90
+worker.worker2.retries=2
+worker.worker2.reply_timeout=300000 
+
+# Associate real workers with virtual LoadBalancer worker
+worker.loadbalancer.balance_workers= worker1, worker2`
+
+5) Agregar al final del archivo de apache httpd.conf
+`# Load mod_jk module`
+`LoadModule jk_module C:/wamp64/bin/apache/apache2.4.33/modules/mod_jk.so`
+
+`# Add the module (activate this lne for Apache 1.3)`
+`#AddModule     mod_jk.c`
+`# Where to find workers.properties`
+`JkWorkersFile C:/Users/Adrian/Desktop/workers.properties`
+`# Where to put jk shared memory`
+`JkShmFile     C:/wamp64/bin/apache/apache2.4.33/logs/mod_jk.shm`
+`# Where to put jk logs`
+`JkLogFile     C:/wamp64/bin/apache/apache2.4.33/logs/mod_jk.log`
+`# Set the jk log level [debug/error/info]`
+`JkLogLevel    debug`
+`# Configure monitoring`
+`JkMount /jkmanager/* jkstatus`
+`# Configure applications`
+`JkMount /adrian/* loadbalancer`
+
+6) Agregar dentro de VirtualHost del archivo httpd-vhost.confi
+# Virtual Hosts
+#
+`<VirtualHost *:81>`
+  `ServerName localhost`
+  `ServerAlias localhost`
+  `DocumentRoot "${INSTALL_DIR}/www"`
+  **`JkMountCopy on`**
+  **`JkMount /* loadbalancer`**
+  **`JkMount /jkmanager/* jkstatus`**
+  `<Directory "${INSTALL_DIR}/www/">`
+    `Options +Indexes +Includes +FollowSymLinks +MultiViews`
+    `AllowOverride All`
+    `Require local`
+  `</Directory>`
+`</VirtualHost>`
