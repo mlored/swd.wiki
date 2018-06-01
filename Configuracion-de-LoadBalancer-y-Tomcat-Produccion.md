@@ -235,7 +235,7 @@ worker.worker2.reply_timeout=300000
 worker.loadbalancer.balance_workers= worker1, worker2
 
 5) Agregar al final del archivo de apache httpd.conf
-##Load mod_jk module
+`##Load mod_jk module
 LoadModule jk_module C:/wamp64/bin/apache/apache2.4.33/modules/mod_jk.so
 ##Add the module (activate this lne for Apache 1.3)
 ##AddModule     mod_jk.c
@@ -251,19 +251,5 @@ JkLogLevel    debug
 JkMount /jkmanager/* jkstatus
 ##Configure applications
 JkMount /adrian/* loadbalancer
-
-6) Agregar dentro de VirtualHost del archivo httpd-vhost.confi
-##Virtual Hosts
-<VirtualHost *:81>
-  ServerName localhost
-  ServerAlias localhost
-  DocumentRoot "${INSTALL_DIR}/www
-  JkMountCopy on
-  JkMount /* loadbalancer
-  JkMount /jkmanager/* jkstatus
-  <Directory "${INSTALL_DIR}/www/">
-    Options +Indexes +Includes +FollowSymLinks +MultiViews
-    AllowOverride All
-    Require local
-  </Directory>
-</VirtualHost>
+`
+6) Agregar dentro de VirtualHost del archivo httpd-vhost.conf
