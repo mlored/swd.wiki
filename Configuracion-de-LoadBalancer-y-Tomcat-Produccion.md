@@ -201,11 +201,11 @@ Windows Service Name: Tomcat7.3
 3) Descomprimir y pegar modulo mod_jk.so dentro de la carpeta APACHE_INSTALATION_FOLDER/modules
 4) Crear archivo workers.properties
 `worker.list= loadbalancer, jkstatus, worker1, worker2
-# status worker
+## status worker
 worker.jkstatus.type=status
 worker.loadbalancer.type=lb
 
-#Set properties for worker1 (ajp13)
+## Set properties for worker1 (ajp13)
 worker.worker1.type=ajp13
 worker.worker1.host=localhost
 worker.worker1.port=8009 
@@ -218,7 +218,7 @@ worker.worker1.connection_pool_size=90
 worker.worker1.retries=2
 worker.worker1.reply_timeout=300000 
 
-#Set properties for worker2 (ajp13)
+## Set properties for worker2 (ajp13)
 worker.worker2.type=ajp13
 worker.worker2.host=localhost
 worker.worker2.port=8010
@@ -231,13 +231,12 @@ worker.worker2.connection_pool_size=90
 worker.worker2.retries=2
 worker.worker2.reply_timeout=300000 
 
-# Associate real workers with virtual LoadBalancer worker
+## Associate real workers with virtual LoadBalancer worker
 worker.loadbalancer.balance_workers= worker1, worker2`
 
 5) Agregar al final del archivo de apache httpd.conf
-`# Load mod_jk module`
+`## Load mod_jk module`
 `LoadModule jk_module C:/wamp64/bin/apache/apache2.4.33/modules/mod_jk.so`
-
 `# Add the module (activate this lne for Apache 1.3)`
 `#AddModule     mod_jk.c`
 `# Where to find workers.properties`
@@ -254,8 +253,8 @@ worker.loadbalancer.balance_workers= worker1, worker2`
 `JkMount /adrian/* loadbalancer`
 
 6) Agregar dentro de VirtualHost del archivo httpd-vhost.confi
-# Virtual Hosts
-#
+## Virtual Hosts
+##
 `<VirtualHost *:81>`
   `ServerName localhost`
   `ServerAlias localhost`
