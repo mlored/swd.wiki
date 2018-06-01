@@ -236,6 +236,8 @@ worker.loadbalancer.balance_workers= worker1, worker2
 
 5) Agregar al final del archivo de apache httpd.conf
 
+Los pasos 5 y 6 los archivos se encuentran en la carpeta apache-files del repositorio
+
 #Load mod_jk module
 LoadModule jk_module C:/wamp64/bin/apache/apache2.4.33/modules/mod_jk.so
 
