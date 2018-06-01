@@ -200,12 +200,12 @@ Windows Service Name: Tomcat7.3
 2) Descargar modulo mod_jk [Download](http://www.apache.org/dist/tomcat/tomcat-connectors/jk/binaries/windows/)
 3) Descomprimir y pegar modulo mod_jk.so dentro de la carpeta APACHE_INSTALATION_FOLDER/modules
 4) Crear archivo workers.properties
-`worker.list= loadbalancer, jkstatus, worker1, worker2
-## status worker
+worker.list= loadbalancer, jkstatus, worker1, worker2
+##status worker
 worker.jkstatus.type=status
 worker.loadbalancer.type=lb
 
-## Set properties for worker1 (ajp13)
+##Set properties for worker1 (ajp13)
 worker.worker1.type=ajp13
 worker.worker1.host=localhost
 worker.worker1.port=8009 
@@ -218,7 +218,7 @@ worker.worker1.connection_pool_size=90
 worker.worker1.retries=2
 worker.worker1.reply_timeout=300000 
 
-## Set properties for worker2 (ajp13)
+##Set properties for worker2 (ajp13)
 worker.worker2.type=ajp13
 worker.worker2.host=localhost
 worker.worker2.port=8010
@@ -231,8 +231,8 @@ worker.worker2.connection_pool_size=90
 worker.worker2.retries=2
 worker.worker2.reply_timeout=300000 
 
-## Associate real workers with virtual LoadBalancer worker
-worker.loadbalancer.balance_workers= worker1, worker2`
+##Associate real workers with virtual LoadBalancer worker
+worker.loadbalancer.balance_workers= worker1, worker2
 
 5) Agregar al final del archivo de apache httpd.conf
 `## Load mod_jk module
