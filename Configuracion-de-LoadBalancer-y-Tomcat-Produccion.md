@@ -1,6 +1,6 @@
 Para que los assets (CSS y JS) sean reconocidos en el WAR compilado, deben estar en la carpeta isp-client-web\web-app\[css/js/assets]
 
-Configurar Tomcat en Produccion
+# Configurar Tomcat en Produccion
 1) Instalar Tomcat Servers 7.0.88, requeriremos 4 instancias. [Download](https://tomcat.apache.org/download-70.cgi) Usar la version 64 o 32 bits de acuerdo al sistema operativo.
 2) Instalar 4 veces el servidor usando la siguiente configuracion de:
 2.a) Para Tomcat 1
@@ -132,35 +132,35 @@ Windows Service Name: Tomcat7.3
     <!-- You should set jvmRoute to support load-balancing via AJP ie :
     <Engine name="Catalina" defaultHost="localhost" jvmRoute="jvm1">
     -->
-    <Engine name="Catalina" defaultHost="localhost" jvmRoute="worker1">
+    <Engine name="Catalina" defaultHost="localhost" **jvmRoute="worker1"**>
 
       <!--For clustering, please take a look at documentation at:
           /docs/cluster-howto.html  (simple how to)
           /docs/config/cluster.html (reference documentation) -->
 
-          <Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster" channelSendOptions="8">
-            <Manager className="org.apache.catalina.ha.session.DeltaManager"
-              expireSessionsOnShutdown="false"
-              notifyListenersOnReplication="true"/>
-            <Channel className="org.apache.catalina.tribes.group.GroupChannel">
-              <Membership className="org.apache.catalina.tribes.membership.McastService"
-                address="228.0.0.4"
-                port="45564" frequency="500"
-                dropTime="3000"/>
-                <Sender className="org.apache.catalina.tribes.transport.ReplicationTransmitter">
-                  <Transport className="org.apache.catalina.tribes.transport.nio.PooledParallelSender"/>
-                </Sender>
-                <Receiver className="org.apache.catalina.tribes.transport.nio.NioReceiver"
-                  address="auto" port="4000" autoBind="100"
-                  selectorTimeout="5000" maxThreads="6"/>
-                <Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpFailureDetector"/>
-                <Interceptor className="org.apache.catalina.tribes.group.interceptors.MessageDispatch15Interceptor"/>
-            </Channel>
-            <Valve className="org.apache.catalina.ha.tcp.ReplicationValve" filter=""/>
-            <Valve className="org.apache.catalina.ha.session.JvmRouteBinderValve"/>
-            <ClusterListener className="org.apache.catalina.ha.session.JvmRouteSessionIDBinderListener"/>
-            <ClusterListener className="org.apache.catalina.ha.session.ClusterSessionListener"/>
-          </Cluster>
+          **<Cluster className="org.apache.catalina.ha.tcp.SimpleTcpCluster" channelSendOptions="8">**
+            **<Manager className="org.apache.catalina.ha.session.DeltaManager"**
+              **expireSessionsOnShutdown="false"**
+              **notifyListenersOnReplication="true"/>**
+            **<Channel className="org.apache.catalina.tribes.group.GroupChannel">**
+              **<Membership className="org.apache.catalina.tribes.membership.McastService"**
+                **address="228.0.0.4"**
+                **port="45564" frequency="500"**
+                **dropTime="3000"/>**
+                **<Sender className="org.apache.catalina.tribes.transport.ReplicationTransmitter">**
+                  **<Transport className="org.apache.catalina.tribes.transport.nio.PooledParallelSender"/>**
+                **</Sender>**
+                **<Receiver className="org.apache.catalina.tribes.transport.nio.NioReceiver"**
+                  **address="auto" port="4000" autoBind="100"**
+                  **selectorTimeout="5000" maxThreads="6"/>**
+                **<Interceptor className="org.apache.catalina.tribes.group.interceptors.TcpFailureDetector"/>**
+                **<Interceptor className="org.apache.catalina.tribes.group.interceptors.MessageDispatch15Interceptor"/>**
+            **</Channel>**
+            **<Valve className="org.apache.catalina.ha.tcp.ReplicationValve" filter=""/>**
+            **<Valve className="org.apache.catalina.ha.session.JvmRouteBinderValve"/>**
+            **<ClusterListener className="org.apache.catalina.ha.session.JvmRouteSessionIDBinderListener"/>**
+            **<ClusterListener className="org.apache.catalina.ha.session.ClusterSessionListener"/>**
+          **</Cluster>**
 
       <!-- Use the LockOutRealm to prevent attempts to guess user passwords
            via a brute-force attack -->
@@ -194,3 +194,5 @@ Windows Service Name: Tomcat7.3
     </Engine>
   </Service>
 </Server>`
+
+# Configurar balanceador de carga
